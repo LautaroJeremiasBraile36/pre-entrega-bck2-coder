@@ -29,7 +29,7 @@ export const oauthCallback = (req, res) => {
 };
 
 export const logout = (req, res) => {
-    res.clearCookie("jwt").json({ status: "success", message: "Logged out" });
+    res.clearCookie("jwt").redirect("/login");
 };
 
 export const currentUser = (req, res) => {
