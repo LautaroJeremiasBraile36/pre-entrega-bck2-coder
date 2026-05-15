@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
-    {{{body}}}
+    <nav class="navbar">
+        <a href="/products" class="navbar-brand">🛒 Ecommerce</a>
+        <ul class="navbar-links">
+            {{#if user}}
+                <li><a href="/products">Productos</a></li>
+                <li class="navbar-user">Hola, {{user.first_name}}</li>
+                <li><a href="/api/sessions/logout" class="btn-logout">Cerrar sesión</a></li>
+            {{else}}
+                <li><a href="/login">Iniciar sesión</a></li>
+                <li><a href="/register" class="btn-register">Registrarse</a></li>
+            {{/if}}
+        </ul>
+    </nav>
+    <main class="main-content">
+        {{{body}}}
+    </main>
 </body>
 </html>

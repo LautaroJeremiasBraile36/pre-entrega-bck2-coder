@@ -13,13 +13,14 @@ router.get("/products", passportCall("jwt"), async (req, res) => {
         const { page = 1 } = req.query;
         const result = await productModel.paginate({}, { page, limit: 10, lean: true });
         res.render("products", {
-            products:   result.docs,
-            page:       result.page,
-            totalPages: result.totalPages,
+            user:        { first_name: req.user.first_name },
+            products:    result.docs,
+            page:        result.page,
+            totalPages:  result.totalPages,
             hasPrevPage: result.hasPrevPage,
             hasNextPage: result.hasNextPage,
-            prevPage:   result.prevPage,
-            nextPage:   result.nextPage
+            prevPage:    result.prevPage,
+            nextPage:    result.nextPage
         });
     } catch (error) {
         res.status(500).send("Error al obtener productos");
