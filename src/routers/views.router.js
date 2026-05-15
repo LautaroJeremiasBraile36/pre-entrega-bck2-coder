@@ -13,7 +13,7 @@ router.get("/products", passportCall("jwt"), async (req, res) => {
         const { page = 1 } = req.query;
         const result = await productModel.paginate({}, { page, limit: 10, lean: true });
         res.render("products", {
-            user:        { first_name: req.user.first_name },
+            user:        { first_name: req.user.first_name, role: req.user.role, cart: req.user.cart, isAdmin: req.user.role === "admin" },
             products:    result.docs,
             page:        result.page,
             totalPages:  result.totalPages,
@@ -25,6 +25,13 @@ router.get("/products", passportCall("jwt"), async (req, res) => {
     } catch (error) {
         res.status(500).send("Error al obtener productos");
     }
+});
+
+router.get("/create-product", passportCall("jwt"), (req, res) => {
+    if (req.user.role !== "admin") return res.redirect("/products");
+    res.render("create-product", {
+        user: { first_name: req.user.first_name, role: req.user.role, isAdmin: true }
+    });
 });
 
 export default router;

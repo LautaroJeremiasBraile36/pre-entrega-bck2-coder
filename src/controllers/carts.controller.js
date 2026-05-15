@@ -23,18 +23,20 @@ export const getCartById = async (req, res) => {
 export const addProductToCart = async (req, res) => {
     try {
         const { cid, pid } = req.params;
+        const quantity = parseInt(req.body.quantity) || 1;
+
         const product = await productModel.findById(pid);
         if (!product) return res.status(404).json({ status: "error", message: "Product not found" });
 
         let cart = await cartModel.findOneAndUpdate(
             { _id: cid, "products.product": pid },
-            { $inc: { "products.$.quantity": 1 } },
+            { $inc: { "products.$.quantity": quantity } },
             { new: true }
         );
         if (!cart) {
             cart = await cartModel.findOneAndUpdate(
                 { _id: cid },
-                { $push: { products: { product: pid, quantity: 1 } } },
+                { $push: { products: { product: pid, quantity } } },
                 { new: true }
             );
         }

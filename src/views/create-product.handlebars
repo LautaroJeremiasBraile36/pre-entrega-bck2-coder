@@ -1,0 +1,89 @@
+<div class="form-container">
+    <h1>Agregar producto</h1>
+
+    <form id="productForm">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Título</label>
+                <input type="text" name="title" required>
+            </div>
+            <div class="form-group">
+                <label>Código único</label>
+                <input type="text" name="code" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Descripción</label>
+            <textarea name="description" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Precio ($)</label>
+                <input type="number" name="price" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number" name="stock" min="0" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Categoría</label>
+                <select name="category" required>
+                    <option value="">Seleccionar...</option>
+                    <option value="tecnologia">Tecnología</option>
+                    <option value="indumentaria">Indumentaria</option>
+                    <option value="muebles">Muebles</option>
+                    <option value="hogar">Hogar</option>
+                    <option value="libros">Libros</option>
+                    <option value="otros">Otros</option>
+                </select>
+            </div>
+            <div class="form-group form-check">
+                <label>
+                    <input type="checkbox" name="status" checked>
+                    Producto activo
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Crear producto</button>
+            <a href="/products" class="btn-secondary">Cancelar</a>
+        </div>
+    </form>
+
+    <p id="formMsg" class="form-msg"></p>
+</div>
+
+<script>
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const body = Object.fromEntries(new FormData(form));
+        body.status = form.status.checked;
+        body.price  = parseFloat(body.price);
+        body.stock  = parseInt(body.stock);
+
+        const res  = await fetch("/api/products", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        const msg  = document.getElementById("formMsg");
+
+        if (res.ok) {
+            msg.textContent = `Producto "${data.payload.title}" creado con éxito.`;
+            msg.className = "form-msg success";
+            form.reset();
+            form.status.checked = true;
+        } else {
+            msg.textContent = data.message || "Error al crear el producto";
+            msg.className = "form-msg error";
+        }
+    });
+</script>

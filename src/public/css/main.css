@@ -141,10 +141,58 @@ body {
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
 }
 
-.product-card h3 { margin-bottom: 0.5rem; }
-.price  { font-weight: bold; color: #2a2; margin-top: 0.5rem; }
-.stock  { font-size: 0.85rem; color: #666; }
-.category { font-size: 0.8rem; color: #999; margin-top: 0.3rem; }
+.product-card h3     { margin-bottom: 0.5rem; }
+.product-desc        { font-size: 0.88rem; color: #555; margin-bottom: 0.4rem; }
+.price               { font-weight: bold; color: #27ae60; margin-top: 0.4rem; }
+.stock               { font-size: 0.82rem; color: #888; margin-top: 0.2rem; }
+.product-category    { font-size: 0.72rem; text-transform: uppercase; color: #fff;
+                       background: #1a1a2e; padding: 0.15rem 0.5rem; border-radius: 3px;
+                       display: inline-block; margin-bottom: 0.5rem; }
+
+/* ── Cart action ─────────────────────────────────────────── */
+.cart-action {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    align-items: center;
+}
+
+.qty-input {
+    width: 56px;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.btn-cart {
+    flex: 1;
+    padding: 0.4rem 0.6rem;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-cart:hover    { background: #2c2c54; }
+.btn-cart:disabled { background: #aaa; cursor: default; }
+
+.cart-msg         { font-size: 0.8rem; min-height: 1.1rem; margin-top: 0.3rem; }
+.cart-msg.success { color: #27ae60; }
+.cart-msg.error   { color: #c0392b; }
+
+/* ── Navbar admin button ─────────────────────────────────── */
+.btn-admin {
+    padding: 0.35rem 0.9rem;
+    background: #27ae60;
+    color: #fff !important;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
 
 .pagination {
     display: flex;
@@ -160,3 +208,75 @@ body {
     text-decoration: none;
     border-radius: 4px;
 }
+
+/* ── Create product form ─────────────────────────────────── */
+.form-container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-container h1 { margin-bottom: 1.5rem; }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+.form-group label   { font-size: 0.88rem; font-weight: 600; color: #555; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.55rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.form-check { justify-content: flex-end; padding-bottom: 0.2rem; }
+.form-check label { flex-direction: row; gap: 0.5rem; align-items: center; cursor: pointer; }
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.btn-primary {
+    padding: 0.6rem 1.4rem;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn-primary:hover { background: #2c2c54; }
+
+.btn-secondary {
+    padding: 0.6rem 1.4rem;
+    background: #eee;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.form-msg         { margin-top: 1rem; font-size: 0.9rem; min-height: 1.2rem; }
+.form-msg.success { color: #27ae60; }
+.form-msg.error   { color: #c0392b; }

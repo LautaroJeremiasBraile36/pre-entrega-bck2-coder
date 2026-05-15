@@ -12,6 +12,9 @@
         <ul class="navbar-links">
             {{#if user}}
                 <li><a href="/products">Productos</a></li>
+                {{#if user.isAdmin}}
+                <li><a href="/create-product" class="btn-admin">+ Agregar producto</a></li>
+                {{/if}}
                 <li class="navbar-user">Hola, {{user.first_name}}</li>
                 <li><a href="/api/sessions/logout" class="btn-logout">Cerrar sesión</a></li>
             {{else}}

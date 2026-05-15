@@ -3,11 +3,19 @@
 <div class="products-grid">
     {{#each products}}
     <div class="product-card">
+        <span class="product-category">{{this.category}}</span>
         <h3>{{this.title}}</h3>
-        <p>{{this.description}}</p>
+        <p class="product-desc">{{this.description}}</p>
         <p class="price">${{this.price}}</p>
         <p class="stock">Stock: {{this.stock}}</p>
-        <p class="category">{{this.category}}</p>
+
+        <div class="cart-action">
+            <input type="number" class="qty-input" value="1" min="1" max="{{this.stock}}">
+            <button class="btn-cart" data-pid="{{this._id}}" data-cid="{{../user.cart}}">
+                Agregar al carrito
+            </button>
+        </div>
+        <p class="cart-msg" id="msg-{{this._id}}"></p>
     </div>
     {{else}}
     <p>No hay productos disponibles.</p>
@@ -23,3 +31,32 @@
     <a href="/products?page={{nextPage}}">Siguiente →</a>
     {{/if}}
 </div>
+
+<script>
+    document.querySelectorAll(".btn-cart").forEach(btn => {
+        btn.addEventListener("click", async () => {
+            const pid = btn.dataset.pid;
+            const cid = btn.dataset.cid;
+            const qty = btn.closest(".cart-action").querySelector(".qty-input").value;
+            const msg = document.getElementById("msg-" + pid);
+
+            btn.disabled = true;
+            const res = await fetch(`/api/carts/${cid}/product/${pid}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ quantity: parseInt(qty) })
+            });
+            const data = await res.json();
+            btn.disabled = false;
+
+            if (res.ok) {
+                msg.textContent = "¡Agregado!";
+                msg.className = "cart-msg success";
+            } else {
+                msg.textContent = data.message || "Error al agregar";
+                msg.className = "cart-msg error";
+            }
+            setTimeout(() => { msg.textContent = ""; msg.className = "cart-msg"; }, 2500);
+        });
+    });
+</script>
