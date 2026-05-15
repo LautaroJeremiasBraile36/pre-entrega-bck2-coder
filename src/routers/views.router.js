@@ -1,0 +1,29 @@
+import { Router } from "express";
+import { productModel } from "../models/product.model.js";
+import { passportCall } from "../middlewares/auth.middleware.js";
+
+const router = Router();
+
+router.get("/",         (req, res) => res.redirect("/login"));
+router.get("/login",    (req, res) => res.render("login"));
+router.get("/register", (req, res) => res.render("register"));
+
+router.get("/products", passportCall("jwt"), async (req, res) => {
+    try {
+        const { page = 1 } = req.query;
+        const result = await productModel.paginate({}, { page, limit: 10, lean: true });
+        res.render("products", {
+            products:   result.docs,
+            page:       result.page,
+            totalPages: result.totalPages,
+            hasPrevPage: result.hasPrevPage,
+            hasNextPage: result.hasNextPage,
+            prevPage:   result.prevPage,
+            nextPage:   result.nextPage
+        });
+    } catch (error) {
+        res.status(500).send("Error al obtener productos");
+    }
+});
+
+export default router;

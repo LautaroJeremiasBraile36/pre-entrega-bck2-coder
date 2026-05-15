@@ -1,0 +1,28 @@
+<div class="products-header">
+    <h1>Productos</h1>
+    <a href="/api/sessions/logout" class="btn-logout">Cerrar sesión</a>
+</div>
+
+<div class="products-grid">
+    {{#each products}}
+    <div class="product-card">
+        <h3>{{this.title}}</h3>
+        <p>{{this.description}}</p>
+        <p class="price">${{this.price}}</p>
+        <p class="stock">Stock: {{this.stock}}</p>
+        <p class="category">{{this.category}}</p>
+    </div>
+    {{else}}
+    <p>No hay productos disponibles.</p>
+    {{/each}}
+</div>
+
+<div class="pagination">
+    {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}">← Anterior</a>
+    {{/if}}
+    <span>Página {{page}} de {{totalPages}}</span>
+    {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}">Siguiente →</a>
+    {{/if}}
+</div>

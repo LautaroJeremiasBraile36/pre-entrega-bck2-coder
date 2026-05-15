@@ -1,0 +1,31 @@
+<div class="auth-container">
+    <h1>Crear cuenta</h1>
+    <form id="registerForm">
+        <input type="text"     name="first_name" placeholder="Nombre"    required>
+        <input type="text"     name="last_name"  placeholder="Apellido"  required>
+        <input type="email"    name="email"      placeholder="Email"     required>
+        <input type="number"   name="age"        placeholder="Edad"      required min="1">
+        <input type="password" name="password"   placeholder="Contraseña" required>
+        <button type="submit">Registrarse</button>
+    </form>
+    <p id="errorMsg" class="error"></p>
+    <p><a href="/login">¿Ya tenés cuenta? Iniciá sesión</a></p>
+</div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = Object.fromEntries(new FormData(e.target));
+        const res  = await fetch("/api/sessions/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (res.ok) {
+            window.location.href = "/login";
+        } else {
+            document.getElementById("errorMsg").textContent = data.message;
+        }
+    });
+</script>

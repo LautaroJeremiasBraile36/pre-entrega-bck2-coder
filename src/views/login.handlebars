@@ -1,0 +1,32 @@
+<div class="auth-container">
+    <h1>Iniciar sesión</h1>
+    <form id="loginForm">
+        <input type="email"    name="email"    placeholder="Email"       required>
+        <input type="password" name="password" placeholder="Contraseña"  required>
+        <button type="submit">Ingresar</button>
+    </form>
+    <p id="errorMsg" class="error"></p>
+    <p><a href="/register">¿No tenés cuenta? Registrate</a></p>
+    <div class="oauth-links">
+        <a href="/api/sessions/google">Continuar con Google</a>
+        <a href="/api/sessions/github">Continuar con GitHub</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = Object.fromEntries(new FormData(e.target));
+        const res  = await fetch("/api/sessions/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (res.ok) {
+            window.location.href = "/products";
+        } else {
+            document.getElementById("errorMsg").textContent = data.message;
+        }
+    });
+</script>
