@@ -16,8 +16,7 @@ const buildToken = (user) =>
     );
 
 export const register = (req, res) => {
-    const { password, ...safeUser } = req.user.toObject();
-    res.status(201).json({ status: "success", message: "User registered", payload: safeUser });
+    res.status(201).json({ status: "success", message: "User registered", payload: new UserDTO(req.user.toObject()) });
 };
 
 export const login = (req, res) => {

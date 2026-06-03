@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { productModel } from "../models/product.model.js";
 import { passportCall } from "../middlewares/auth.middleware.js";
+import ProductService from "../services/product.service.js";
 
 const router = Router();
 
@@ -11,7 +11,7 @@ router.get("/register", (req, res) => res.render("register"));
 router.get("/products", passportCall("jwt"), async (req, res) => {
     try {
         const { page = 1 } = req.query;
-        const result = await productModel.paginate({}, { page, limit: 10, lean: true });
+        const result = await ProductService.getProducts(page, 10);
         res.render("products", {
             user:        { first_name: req.user.first_name, role: req.user.role, cart: req.user.cart, isAdmin: req.user.role === "admin" },
             products:    result.docs,

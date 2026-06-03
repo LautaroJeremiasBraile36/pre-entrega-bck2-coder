@@ -32,3 +32,8 @@ app.use("/api/carts", cartsRouter);
 
 connectDB();
 app.listen(PORT, () => console.log(`Server listening on http://localhost:${PORT}`));
+
+app.use((err, req, res, next) => {
+    console.error(err.message);
+    res.status(500).json({ status: "error", message: err.message });
+});
