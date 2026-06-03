@@ -1,62 +1,32 @@
-import { cartModel } from "../models/cart.model.js";
-import { productModel } from "../models/product.model.js";
+import CartService from "../services/cart.service.js";
 
-export const createCart = async (req, res) => {
+export const createCart = async (req, res, next) => {
     try {
-        const cart = await cartModel.create({});
-        res.status(201).json({ status: "success", payload: cart });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.status(201).json({ status: "success", payload: await CartService.createCart() });
+    } catch (e) { next(e); }
 };
 
-export const getCartById = async (req, res) => {
+export const getCartById = async (req, res, next) => {
     try {
-        const cart = await cartModel.findOne({ _id: req.params.cid });
-        if (!cart) return res.status(404).json({ status: "error", message: "Cart not found" });
-        res.json({ status: "success", payload: cart });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await CartService.getCartById(req.params.cid) });
+    } catch (e) { next(e); }
 };
 
-export const addProductToCart = async (req, res) => {
+export const addProductToCart = async (req, res, next) => {
     try {
-        const { cid, pid } = req.params;
-        const quantity = parseInt(req.body.quantity) || 1;
-
-        const product = await productModel.findById(pid);
-        if (!product) return res.status(404).json({ status: "error", message: "Product not found" });
-
-        let cart = await cartModel.findOneAndUpdate(
-            { _id: cid, "products.product": pid },
-            { $inc: { "products.$.quantity": quantity } },
-            { new: true }
-        );
-        if (!cart) {
-            cart = await cartModel.findOneAndUpdate(
-                { _id: cid },
-                { $push: { products: { product: pid, quantity } } },
-                { new: true }
-            );
-        }
-        res.json({ status: "success", payload: cart });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        const qty = parseInt(req.body.quantity) || 1;
+        res.json({ status: "success", payload: await CartService.addProduct(req.params.cid, req.params.pid, qty) });
+    } catch (e) { next(e); }
 };
 
-export const removeProductFromCart = async (req, res) => {
+export const removeProductFromCart = async (req, res, next) => {
     try {
-        const { cid, pid } = req.params;
-        const cart = await cartModel.findOneAndUpdate(
-            { _id: cid },
-            { $pull: { products: { product: pid } } },
-            { new: true }
-        );
-        if (!cart) return res.status(404).json({ status: "error", message: "Cart not found" });
-        res.json({ status: "success", payload: cart });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await CartService.removeProduct(req.params.cid, req.params.pid) });
+    } catch (e) { next(e); }
+};
+
+export const purchaseCart = async (req, res, next) => {
+    try {
+        res.json({ status: "success", payload: await CartService.purchaseCart(req.params.cid, req.user.email) });
+    } catch (e) { next(e); }
 };

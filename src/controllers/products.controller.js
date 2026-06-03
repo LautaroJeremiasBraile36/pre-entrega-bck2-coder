@@ -1,51 +1,32 @@
-import { productModel } from "../models/product.model.js";
+import ProductService from "../services/product.service.js";
 
-export const getProducts = async (req, res) => {
+export const getProducts = async (req, res, next) => {
     try {
         const { page = 1, limit = 10, category } = req.query;
-        const query = category ? { category } : {};
-        const result = await productModel.paginate(query, { page, limit, lean: true });
-        res.json({ status: "success", payload: result });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await ProductService.getProducts(page, limit, category) });
+    } catch (e) { next(e); }
 };
 
-export const getProductById = async (req, res) => {
+export const getProductById = async (req, res, next) => {
     try {
-        const product = await productModel.findById(req.params.pid);
-        if (!product) return res.status(404).json({ status: "error", message: "Product not found" });
-        res.json({ status: "success", payload: product });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await ProductService.getProductById(req.params.pid) });
+    } catch (e) { next(e); }
 };
 
-export const createProduct = async (req, res) => {
+export const createProduct = async (req, res, next) => {
     try {
-        const product = await productModel.create(req.body);
-        res.status(201).json({ status: "success", payload: product });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.status(201).json({ status: "success", payload: await ProductService.createProduct(req.body) });
+    } catch (e) { next(e); }
 };
 
-export const updateProduct = async (req, res) => {
+export const updateProduct = async (req, res, next) => {
     try {
-        const product = await productModel.findByIdAndUpdate(req.params.pid, req.body, { new: true });
-        if (!product) return res.status(404).json({ status: "error", message: "Product not found" });
-        res.json({ status: "success", payload: product });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await ProductService.updateProduct(req.params.pid, req.body) });
+    } catch (e) { next(e); }
 };
 
-export const deleteProduct = async (req, res) => {
+export const deleteProduct = async (req, res, next) => {
     try {
-        const product = await productModel.findByIdAndDelete(req.params.pid);
-        if (!product) return res.status(404).json({ status: "error", message: "Product not found" });
-        res.json({ status: "success", payload: product });
-    } catch (error) {
-        res.status(500).json({ status: "error", message: error.message });
-    }
+        res.json({ status: "success", payload: await ProductService.deleteProduct(req.params.pid) });
+    } catch (e) { next(e); }
 };

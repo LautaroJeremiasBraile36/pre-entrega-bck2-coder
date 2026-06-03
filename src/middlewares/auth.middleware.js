@@ -12,8 +12,8 @@ export const passportCall = (strategy) => (req, res, next) => {
     })(req, res, next);
 };
 
-export const authorization = (role) => (req, res, next) => {
+export const authorization = (...roles) => (req, res, next) => {
     if (!req.user) return res.status(401).json({ status: "error", message: "No authenticated user" });
-    if (req.user.role !== role) return res.status(403).json({ status: "error", message: "Forbidden" });
+    if (!roles.includes(req.user.role)) return res.status(403).json({ status: "error", message: "Forbidden" });
     next();
 };
