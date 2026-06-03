@@ -31,4 +31,4 @@ app.use("/api/products", productsRouter);
 app.use("/api/carts", cartsRouter);
 
 connectDB();
-app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server listening on http://localhost:${PORT}`));
