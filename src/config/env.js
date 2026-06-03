@@ -11,3 +11,7 @@ export const GOOGLE_CALLBACK_URL = process.env.GOOGLE_CALLBACK_URL;
 export const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 export const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
 export const GITHUB_CALLBACK_URL = process.env.GITHUB_CALLBACK_URL;
+
+export const GMAIL_USER = process.env.GMAIL_USER;
+export const GMAIL_PASS = process.env.GMAIL_PASS;
+export const BASE_URL   = process.env.BASE_URL || "http://localhost:3000";

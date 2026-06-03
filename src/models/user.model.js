@@ -7,7 +7,9 @@ const userSchema = new Schema({
     age:        { type: Number, required: true },
     password:   { type: String, required: true },
     cart:       { type: Types.ObjectId, ref: "cart" },
-    role:       { type: String, default: "user", enum: ["user", "admin"] }
+    role:              { type: String, default: "user", enum: ["user", "admin"] },
+    resetToken:        { type: String, default: null },
+    resetTokenExpires: { type: Number, default: null }
 });
 
 export const userModel = model("user", userSchema);
