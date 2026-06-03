@@ -34,4 +34,7 @@ router.get("/create-product", passportCall("jwt"), (req, res) => {
     });
 });
 
+router.get("/forgot-password", (req, res) => res.render("forgot-password"));
+router.get("/reset-password",  (req, res) => res.render("reset-password", { token: req.query.token }));
+
 export default router;

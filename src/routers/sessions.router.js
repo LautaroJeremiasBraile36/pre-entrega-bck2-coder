@@ -1,6 +1,6 @@
 import { Router } from "express";
 import passport from "passport";
-import { register, login, oauthCallback, logout, currentUser } from "../controllers/sessions.controller.js";
+import { register, login, oauthCallback, logout, currentUser, forgotPassword, resetPassword } from "../controllers/sessions.controller.js";
 import { passportCall } from "../middlewares/auth.middleware.js";
 
 const router = Router();
@@ -25,5 +25,8 @@ router.get("/github/callback",
     passportCall("github"),
     oauthCallback
 );
+
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password",  resetPassword);
 
 export default router;
